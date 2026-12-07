@@ -1,4 +1,5 @@
 # LeaveDesk
+
 Internal app for filing and approving employee leave requests.
 
 ## Tech stack
