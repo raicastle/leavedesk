@@ -1,3 +1,4 @@
+-- WARNING: Drops all LeaveDesk tables and their data. Local development only.
 -- LeaveDesk database schema
 -- Run with: psql leavedesk -f db/schema.sql
 
@@ -37,3 +38,8 @@ CREATE TABLE leave_requests (
     created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
     CHECK (end_date >= start_date)
 );
+
+-- PostgreSQL does not index foreign key columns automatically.
+-- These indexes speed up JOINs and lookups by department/employee.
+CREATE INDEX idx_employees_department_id   ON employees(department_id);
+CREATE INDEX idx_leave_requests_employee_id ON leave_requests(employee_id);
